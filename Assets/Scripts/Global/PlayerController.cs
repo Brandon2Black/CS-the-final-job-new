@@ -14,6 +14,15 @@ public class PlayerController : MonoBehaviour
     bool isMoving = false;
     int movement;
 
+
+    bool wallBehind;
+    bool wallInFront;
+    bool raycastDB;
+
+    void Start()
+    {
+        raycastDB = false;
+    }
     void Update()
     {
         float moveForward = Input.GetAxisRaw("Vertical");
@@ -55,11 +64,19 @@ public class PlayerController : MonoBehaviour
     {
         if(move && !isRotating)
         {
+            if(!raycastDB)
+            {
+                //fix crash with raycast, i assume it has to do with the amount of times it's being ran.
+            wallBehind = Physics.Raycast(transform.position, transform.forward * -1, 2);
+            wallInFront = Physics.Raycast(transform.position, transform.forward, 2);
+            raycastDB = true;
+            }
+         
                 //Vector3 initialPosition = transform.position;
             isMoving = true;
             while(move)
             {
-                if (Direction == "Forward" && !Physics.Raycast(transform.position, transform.forward, 2))
+                if (Direction == "Forward" && !wallInFront)
                 {
                     transform.Translate(Vector3.forward);
                     movement += 1;
@@ -69,11 +86,12 @@ public class PlayerController : MonoBehaviour
                             move = false;
                             movement = 0;
                             isMoving = false;
+                           raycastDB = false;
                         }
                     await Awaitable.WaitForSecondsAsync(0.02f);
                 }   
 
-                if (Direction == "Back" && !Physics.Raycast(transform.position, transform.forward * -1, 2))
+                if (Direction == "Back" && !wallBehind)
                 {
                     transform.Translate(Vector3.back);
                     movement -= 1;
@@ -83,6 +101,7 @@ public class PlayerController : MonoBehaviour
                         move = false;
                         movement = 0;
                         isMoving = false;
+                       raycastDB = false;
                     }
                     await Awaitable.WaitForSecondsAsync(0.02f);
                 }
