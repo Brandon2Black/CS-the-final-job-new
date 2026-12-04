@@ -59,7 +59,7 @@ public class PlayerController : MonoBehaviour
             isMoving = true;
             while(move)
             {
-                if (Direction == "Forward")
+                if (Direction == "Forward" && !Physics.Raycast(transform.position, transform.forward, 2))
                 {
                     transform.Translate(Vector3.forward);
                     movement += 1;
@@ -73,7 +73,7 @@ public class PlayerController : MonoBehaviour
                     await Awaitable.WaitForSecondsAsync(0.02f);
                 }   
 
-                if (Direction == "Back")
+                if (Direction == "Back" && !Physics.Raycast(transform.position, transform.forward * -1, 2))
                 {
                     transform.Translate(Vector3.back);
                     movement -= 1;
