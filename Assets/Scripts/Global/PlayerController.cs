@@ -64,13 +64,10 @@ public class PlayerController : MonoBehaviour
     {
         if(move && !isRotating)
         {
-            if(!raycastDB)
-            {
                 //fix crash with raycast, i assume it has to do with the amount of times it's being ran.
-            wallBehind = Physics.Raycast(transform.position, transform.forward * -1, 2);
-            wallInFront = Physics.Raycast(transform.position, transform.forward, 2);
+            wallBehind = Physics.Raycast(transform.position, transform.forward * -1, 3);
+            wallInFront = Physics.Raycast(transform.position, transform.forward, 3);
             raycastDB = true;
-            }
          
                 //Vector3 initialPosition = transform.position;
             isMoving = true;
@@ -105,8 +102,10 @@ public class PlayerController : MonoBehaviour
                     }
                     await Awaitable.WaitForSecondsAsync(0.02f);
                 }
-
+            await Awaitable.WaitForSecondsAsync(0.001f);
             }
+            wallBehind = false;
+            wallInFront = false;
         }
     }
 
