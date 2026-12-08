@@ -112,7 +112,7 @@ public class PlayerController : MonoBehaviour
 
     async void Turn(string Direction)
     {
-        if(rotate)
+        if(rotate && !isRotating)
         {
             isRotating = true;
 while(rotate)
