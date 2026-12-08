@@ -65,8 +65,8 @@ public class PlayerController : MonoBehaviour
         if(move && !isRotating)
         {
                 //fix crash with raycast, i assume it has to do with the amount of times it's being ran.
-            wallBehind = Physics.Raycast(transform.position, transform.forward * -1, 3);
-            wallInFront = Physics.Raycast(transform.position, transform.forward, 3);
+            wallBehind = Physics.Raycast(transform.position, transform.forward * -1, 4);
+            wallInFront = Physics.Raycast(transform.position, transform.forward, 4);
             raycastDB = true;
          
                 //Vector3 initialPosition = transform.position;
