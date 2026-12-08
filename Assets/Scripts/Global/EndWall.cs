@@ -13,7 +13,7 @@ public class EndWall : MonoBehaviour
     {
         
     }
-
+  //brandon johnathan baird is sooooooooo cute and spicy unlike kai - Matthew. >.< & Loli
     void OnTriggerEnter(Collider other)
     {
         if (other.gameObject.CompareTag("Player"))
