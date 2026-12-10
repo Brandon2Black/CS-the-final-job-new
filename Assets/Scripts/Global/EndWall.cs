@@ -1,7 +1,10 @@
 using UnityEngine;
-
+using TMPro;
 public class EndWall : MonoBehaviour
 {
+    public PersistentData script;
+    public TextMeshProUGUI roomText;
+    public Transition transRef;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -13,12 +16,15 @@ public class EndWall : MonoBehaviour
     {
         
     }
-  //brandon johnathan baird is sooooooooo cute and spicy unlike kai - Matthew. >.< & Loli
+  
     void OnTriggerEnter(Collider other)
     {
         if (other.gameObject.CompareTag("Player"))
         {
             Debug.Log("Do ending and loading new level logic..");
+            script.roomNum += 1;
+            roomText.text = "" + script.roomNum;
+            transRef.TransitionToScene("MainScene");
         }
     }
 }
